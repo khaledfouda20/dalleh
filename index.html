@@ -492,7 +492,7 @@ body { background: #f4efec; }
 .dl-cartbtn { display: inline-flex; align-items: center; gap: 6px; background: var(--dalleh-cream); border: 1px solid rgba(168,129,63,0.45); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--dalleh-brown); text-decoration: none; }
 .dl-cartbtn b { background: var(--dalleh-gold-deep); color: #fff; border-radius: 999px; min-width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
 
-.dl-hero { background: var(--dalleh-cream); text-align: center; padding: 34px 20px 30px; }
+.dl-hero { border-radius: 0; background: var(--dalleh-cream); text-align: center; padding: 34px 20px 30px; }
 .dl-hero-mark { font-family: "Dalleh Script", serif; font-weight: 700; font-size: 62px; line-height: 1.3; color: var(--dalleh-gold); }
 .dl-hero-la { font-family: "Dalleh Serif", serif; font-size: 12px; letter-spacing: 0.3em; text-indent: 0.3em; color: var(--dalleh-brown); margin-top: 2px; }
 .dl-hero-tag { font-size: 15px; line-height: 1.9; margin: 14px auto 0; max-width: 420px; }
@@ -561,6 +561,32 @@ body { background: #f4efec; }
     .dl-cartbtn { margin-inline-start: auto; }
 }
 
+/* شريط العنوان تحت الهيدر — زي الكافي، بلون دَلّه. */
+.dl-hero { background: var(--dalleh-cream); border-top: 1px solid rgba(168,129,63,0.35); border-bottom: 1px solid rgba(168,129,63,0.35); text-align: center; padding: 20px 18px; }
+.dl-headline { margin: 0; font-family: var(--file-font-display); font-size: 26px; line-height: 1.5; font-weight: 700; color: var(--dalleh-brown); }
+
+/* باند الشحن بأيقونات العربيات. */
+.dl-ship { display: flex; align-items: center; gap: 14px; max-width: 1040px; margin: 22px auto 0; padding: 14px 18px; background: #fff; border-top: 1px solid rgba(58,35,24,0.12); border-bottom: 1px solid rgba(58,35,24,0.12); }
+.dl-trucks { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; }
+.dl-trucks svg .win { fill: #fff; }
+.dl-trucks svg { width: 38px; height: 22px; fill: var(--dalleh-gold-deep); opacity: 0.85; }
+.dl-trucks svg:nth-child(2) { opacity: 1; }
+.dl-trucks svg:nth-child(3) { opacity: 0.7; }
+.dl-ship-text { margin: 0; font-size: 13px; line-height: 1.75; color: var(--dalleh-brown); }
+@media (max-width: 719px) {
+  .dl-headline { font-size: 22px; }
+}
+
+.dl-hero .dl-hero-tag { margin: 6px 0 0; font-size: 13.5px; color: #7a5a3a; }
+
+.dalleh-summary-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 2px; font-size: 14px; color: var(--dalleh-brown); border-top: 1px solid rgba(58,35,24,0.10); margin-top: 8px; }
+.dalleh-summary-row span:last-child { font-weight: 600; }
+.dalleh-summary-row span.is-free { color: #2f7a4f; }
+.dalleh-summary-total.is-grand { border-top: 1px solid rgba(58,35,24,0.18); margin-top: 6px; padding-top: 10px; }
+.dalleh-summary-note { margin: 4px 0 0; font-size: 12.5px; color: var(--dalleh-gold-deep); }
+.dl-ship-text b { display: block; font-size: 14.5px; font-weight: 700; color: var(--dalleh-brown); }
+.dl-ship-text span { display: block; margin-top: 2px; }
+
 </style>
 </head>
 <body>
@@ -580,12 +606,8 @@ body { background: #f4efec; }
 </header>
 
 <section class="dl-hero" id="top">
-  <div class="dl-hero-inner">
-    <div class="dl-hero-mark">دَلّه</div>
-    <div class="dl-hero-la">DALLEH</div>
-    <p class="dl-hero-tag">قهوة تركي مزيج أريبكا وروبوستا، بسعر عادل.</p>
-    <a class="dl-hero-cta" href="#coffee">اختار قهوتك</a>
-  </div>
+  <p class="dl-headline">مش لاقي قهوة تركي على مزاجك؟</p>
+  <p class="dl-hero-tag">قهوة تركي مزيج أريبكا وروبوستا، بسعر عادل.</p>
 </section>
 
 <section class="dl-values">
@@ -605,6 +627,15 @@ body { background: #f4efec; }
   <p class="dl-caption">الكيلو أربع باكيتات 250 جم، ومعاه كيس 100 جم هدية تختار نوعه وتحميصه. الأسعار بالجنيه المصري.<span id="priceNote"></span></p>
 </section>
 
+<section class="dl-ship" aria-label="الشحن والتوصيل">
+  <div class="dl-trucks" aria-hidden="true">
+    <svg viewBox="0 0 52 30"><rect x="1" y="7" width="24" height="13" rx="2"/><path d="M27 12h8l6 6.5V20H27z"/><rect class="win" x="29.5" y="13.5" width="5" height="4" rx="1"/><circle cx="12" cy="23" r="4"/><circle cx="37" cy="23" r="4"/><circle class="win" cx="12" cy="23" r="1.4"/><circle class="win" cx="37" cy="23" r="1.4"/></svg>
+    <svg viewBox="0 0 52 30"><rect x="1" y="7" width="24" height="13" rx="2"/><path d="M27 12h8l6 6.5V20H27z"/><rect class="win" x="29.5" y="13.5" width="5" height="4" rx="1"/><circle cx="12" cy="23" r="4"/><circle cx="37" cy="23" r="4"/><circle class="win" cx="12" cy="23" r="1.4"/><circle class="win" cx="37" cy="23" r="1.4"/></svg>
+    <svg viewBox="0 0 52 30"><rect x="1" y="7" width="24" height="13" rx="2"/><path d="M27 12h8l6 6.5V20H27z"/><rect class="win" x="29.5" y="13.5" width="5" height="4" rx="1"/><circle cx="12" cy="23" r="4"/><circle cx="37" cy="23" r="4"/><circle class="win" cx="12" cy="23" r="1.4"/><circle class="win" cx="37" cy="23" r="1.4"/></svg>
+  </div>
+  <p class="dl-ship-text" id="shipText"></p>
+</section>
+
 <section class="dl-sec" id="order">
   <h2 class="dl-h2">اطلب</h2>
   <div class="dl-cart" id="cart"></div>
@@ -613,7 +644,9 @@ body { background: #f4efec; }
     <ul class="dalleh-summary-lines" id="summaryLines"></ul>
     <p class="dalleh-summary-empty" id="summaryEmpty">السلة فاضية. اختار من فوق وابدأ.</p>
     <div class="dalleh-summary-total"><span>الإجمالي</span><span id="total">0 جم</span></div>
-    <div class="dalleh-summary-note">الإجمالي ده بدون الشحن.</div>
+    <div class="dalleh-summary-row"><span>الشحن</span><span id="shipLine">—</span></div>
+    <p class="dalleh-summary-note" id="freeHint" hidden></p>
+    <div class="dalleh-summary-total is-grand"><span>الإجمالي مع الشحن</span><span id="grand">0 جم</span></div>
     <div class="dalleh-order"><a class="file-button is-pill" data-variant="primary" id="send" href="#" aria-disabled="true">أرسل الطلب على واتساب</a></div>
     <p class="dl-hint" id="sendHint" hidden>اختار منتج الأول من فوق، وبعدين ابعت الطلب.</p>
   </div>
@@ -654,6 +687,8 @@ body { background: #f4efec; }
     var RETAIL = '201014815739';
     var WHOLESALE = '201096556383';
     var SHIP_DEFAULT = 50;
+    /* شحن مجاني فوق مبلغ: حط رقم هنا وهو يتغيّر لوحده، أو سيبها null. */
+    var FREE_SHIP_OVER = 1000;
 
     var ROASTS = [['light', 'فاتح'], ['medium', 'وسط'], ['dark', 'غامق']];
     var PRODUCTS = [
@@ -672,6 +707,8 @@ body { background: #f4efec; }
     var giftType = 'سادة', giftRoast = 'وسط', wsRoast = 'وسط';
 
     function egp(n) { return Number(n).toLocaleString('en-US'); }
+    function shippingFor(subtotal) { return (FREE_SHIP_OVER && subtotal >= FREE_SHIP_OVER) ? 0 : ship; }
+    function shipWord(subtotal) { return shippingFor(subtotal) === 0 ? 'مجاني' : egp(shippingFor(subtotal)) + ' جم'; }
     function roastLabel(id) { for (var i = 0; i < ROASTS.length; i++) if (ROASTS[i][0] === id) return ROASTS[i][1]; return 'وسط'; }
     function meta(key) { return PRODUCTS.filter(function (p) { return p.key === key; })[0]; }
     function priceFor(key, r) {
@@ -726,7 +763,7 @@ body { background: #f4efec; }
             card.appendChild(frame);
 
             card.appendChild(el('div', 'dl-card-name', p.name));
-            card.appendChild(el('div', 'dl-card-weight', p.weight));
+            card.appendChild(el('div', 'dl-card-weight', 'تحميص ' + roastLabel(pick[p.key])));
 
             var roasts = el('div', 'dl-card-roasts');
             ROASTS.forEach(function (r) {
@@ -780,6 +817,10 @@ body { background: #f4efec; }
         var p = meta(item.key);
         return p.weight + ' ' + roastLabel(item.roast) + (item.cardamom ? '، بالهيل' : '');
     }
+    /* في السلة بنكتب التحميص بس، الوزن أصلاً في اسم الصنف. */
+    function lineMeta(item) {
+        return roastLabel(item.roast) + (item.cardamom ? '، بالهيل' : '');
+    }
     function lineUnit(item) {
         var p = meta(item.key);
         return priceFor(item.key, item.roast) + (item.cardamom ? p.cardamom : 0);
@@ -795,7 +836,7 @@ body { background: #f4efec; }
             var row = el('div', 'dl-cart-line');
             var info = el('div', 'dl-cart-info');
             info.appendChild(el('b', null, meta(item.key).name));
-            info.appendChild(el('small', null, lineText(item)));
+            info.appendChild(el('small', null, lineMeta(item)));
             row.appendChild(info);
             var stepper = el('div', 'dalleh-qty');
             var minus = el('button', null, '−'); minus.type = 'button'; minus.setAttribute('aria-label', 'قلّل الكمية');
@@ -829,9 +870,10 @@ body { background: #f4efec; }
             .concat(order.lines.map(function (l) { return '- ' + l.count + ' × ' + l.text + ' — ' + egp(l.amount) + ' جم'; }))
             .concat(order.gift ? ['والهدية: ' + order.gift + ' مع كل كيلو'] : [])
             .concat([
-                'الإجمالي: ' + egp(order.total) + ' جم (بدون الشحن)',
+                'الإجمالي: ' + egp(order.total) + ' جم',
+                'الشحن: ' + (shippingFor(order.total) === 0 ? 'مجاني' : egp(shippingFor(order.total)) + ' جنيه'),
+                'الإجمالي مع الشحن: ' + egp(order.total + shippingFor(order.total)) + ' جم',
                 'التوصيل والدفع:',
-                '- الشحن: ' + egp(ship) + ' جنيه لكل المحافظات',
                 '- شربين والأماكن المجاورة: التوصيل في نفس اليوم، ومجاني مع كل كيلو',
                 '- الدفع عند الاستلام متاح',
                 '- التوصيل للمحافظات من 2 لـ 4 أيام عمل'
@@ -859,6 +901,28 @@ body { background: #f4efec; }
         document.getElementById('summaryEmpty').style.display = order.lines.length ? 'none' : 'block';
         document.getElementById('total').textContent = egp(order.total) + ' جم';
         document.getElementById('shipValue').textContent = egp(ship);
+
+        var shipCost = shippingFor(order.total);
+        var shipLine = document.getElementById('shipLine');
+        var grand = document.getElementById('grand');
+        var hint = document.getElementById('freeHint');
+        if (!order.total) {
+            shipLine.textContent = '—';
+            grand.textContent = '0 جم';
+            hint.textContent = '';
+            hint.hidden = true;
+        } else {
+            shipLine.textContent = shipCost === 0 ? 'مجاني' : egp(shipCost) + ' جم';
+            shipLine.classList.toggle('is-free', shipCost === 0);
+            grand.textContent = egp(order.total + shipCost) + ' جم';
+            if (shipCost === 0) {
+                hint.textContent = 'شحن الطلب ده مجاني.';
+                hint.hidden = false;
+            } else {
+                hint.textContent = 'باقي ' + (FREE_SHIP_OVER - order.total) + ' جم وتاخد شحن مجاني.';
+                hint.hidden = false;
+            }
+        }
 
         var send = document.getElementById('send');
         if (order.total > 0) {
@@ -919,7 +983,19 @@ body { background: #f4efec; }
         link.removeAttribute('aria-disabled');
     }
 
-    function paint() { renderCards(); renderPrices(); renderCart(); }
+    function renderShipBanner() {
+        var node = document.getElementById('shipText');
+        if (!node) return;
+        node.innerHTML = '';
+        if (FREE_SHIP_OVER) {
+            node.appendChild(el('b', null, 'شحن مجاني للطلبات فوق ' + FREE_SHIP_OVER + ' جنيه'));
+            node.appendChild(el('span', null, 'تحت كده الشحن ' + egp(ship) + ' جنيه لكل المحافظات، ومجاني مع كل كيلو في شربين.'));
+        } else {
+            node.appendChild(el('span', null, 'الشحن ' + egp(ship) + ' جنيه لكل المحافظات، ومجاني مع كل كيلو في شربين.'));
+        }
+    }
+
+    function paint() { renderCards(); renderPrices(); renderCart(); renderShipBanner(); }
 
     document.getElementById('send').addEventListener('click', function (event) {
         event.preventDefault();
