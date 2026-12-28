@@ -471,6 +471,13 @@ body { font-family: var(--file-font-text); color: var(--dalleh-brown); }
     .dl-fact { font-size: 18px; }
 }
 
+.dl-hint { font-size: 13px; line-height: 1.7; text-align: center; color: rgba(58,35,24,0.75); margin: 8px 0 0; }
+.dalleh-order .file-button.is-idle {
+    background: rgba(58,35,24,0.09);
+    border-color: transparent;
+    color: rgba(58,35,24,0.55);
+}
+
 </style>
 </head>
 <body>
@@ -529,6 +536,7 @@ body { font-family: var(--file-font-text); color: var(--dalleh-brown); }
         </ul>
       </div>
       <div class="dalleh-order"><a class="file-button is-pill" data-variant="primary" id="send" href="#" aria-disabled="true">أرسل الطلب على واتساب</a></div>
+      <p class="dl-hint" id="sendHint" hidden>اختار منتج الأول من فوق، وبعدين ابعت الطلب.</p>
     </div>
   </section>
 
@@ -775,23 +783,32 @@ body { font-family: var(--file-font-text); color: var(--dalleh-brown); }
 
         var send = document.getElementById('send');
         if (order.total > 0) {
-            var message = ['السلام عليكم، عايز أطلب من دَلّه:']
-                .concat(order.lines.map(function (l) { return '- ' + l.count + ' × ' + l.text + ' — ' + egp(l.amount) + ' جم'; }))
-                .concat(order.gift ? ['والهدية: ' + order.gift + ' مع كل كيلو'] : [])
-                .concat([
-                    'الإجمالي: ' + egp(order.total) + ' جم (بدون الشحن)',
-                    'التوصيل والدفع:',
-                    '- الشحن: ' + egp(ship) + ' جنيه لكل المحافظات',
-                    '- شربين والأماكن المجاورة: التوصيل في نفس اليوم، ومجاني مع كل كيلو',
-                    '- الدفع عند الاستلام متاح',
-                    '- التوصيل للمحافظات من 2 لـ 4 أيام عمل'
-                ]).join('\n');
-            send.href = 'https://wa.me/' + RETAIL + '?text=' + encodeURIComponent(message);
+            send.href = waLink(order);
+            send.classList.remove('is-idle');
             send.removeAttribute('aria-disabled');
         } else {
             send.href = '#';
+            send.classList.add('is-idle');
             send.setAttribute('aria-disabled', 'true');
         }
+    }
+
+    function orderMessage(order) {
+        return ['السلام عليكم، عايز أطلب من دَلّه:']
+            .concat(order.lines.map(function (l) { return '- ' + l.count + ' × ' + l.text + ' — ' + egp(l.amount) + ' جم'; }))
+            .concat(order.gift ? ['والهدية: ' + order.gift + ' مع كل كيلو'] : [])
+            .concat([
+                'الإجمالي: ' + egp(order.total) + ' جم (بدون الشحن)',
+                'التوصيل والدفع:',
+                '- الشحن: ' + egp(ship) + ' جنيه لكل المحافظات',
+                '- شربين والأماكن المجاورة: التوصيل في نفس اليوم، ومجاني مع كل كيلو',
+                '- الدفع عند الاستلام متاح',
+                '- التوصيل للمحافظات من 2 لـ 4 أيام عمل'
+            ]).join('\n');
+    }
+
+    function waLink(order) {
+        return 'https://wa.me/' + RETAIL + '?text=' + encodeURIComponent(orderMessage(order));
     }
 
     function renderWholesale() {
@@ -831,6 +848,23 @@ body { font-family: var(--file-font-text); color: var(--dalleh-brown); }
     }
 
     function paint() { renderPrices(); renderBuilder(); renderSummary(); }
+
+    /* الزرار: لو مفيش حاجة في السلة بيقول للعميل يختار، ولو في طلب بيبني اللينك
+       في نفس لحظة الضغط بدل ما يستنى رسم الصفحة. */
+    document.getElementById('send').addEventListener('click', function (event) {
+        event.preventDefault();
+        var order = buildOrder();
+        var hint = document.getElementById('sendHint');
+        if (order.total <= 0) {
+            hint.hidden = false;
+            document.getElementById('builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+        }
+        hint.hidden = true;
+        var link = waLink(order);
+        this.setAttribute('href', link);
+        window.location.href = link;
+    });
 
     paint();
     renderWholesale();
