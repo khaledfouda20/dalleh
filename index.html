@@ -79,10 +79,13 @@ body { background: var(--ds-page); }
 :root {
     --file-font-display: "Dalleh Display", var(--ds-font-display), var(--file-font-scripts);
     --file-font-text: "Dalleh Text", var(--ds-font-text), var(--file-font-scripts);
-    --dalleh-cream: #f8efdf;
-    --dalleh-gold: #a8813f;
-    --dalleh-gold-deep: #8a6531;
-    --dalleh-brown: #3a2318;
+    --dalleh-cream: #eee6db;      /* pack cream, sampled from the artwork */
+    --dalleh-gold: #c09a54;       /* pack gold, sampled from the wordmark */
+    --dalleh-gold-deep: #8a6a2e;  /* pack gold, darkened for small text */
+    --dalleh-brown: #4b2f1a;      /* pack brown, sampled from the artwork */
+    --dalleh-cream-hi: #f7f2e9;   /* pack cream lifted, for card fills */
+    --dalleh-ink-soft: #6d4a2b;   /* pack brown lifted, for secondary text */
+    --dalleh-line: rgba(75,47,26,0.14);
 }
 
 /* Arabic needs more room between lines than the kit's Latin defaults. */
@@ -141,7 +144,7 @@ body { background: var(--ds-page); }
     border-radius: 16px;
     padding: 4px 20px;
 }
-.dalleh-prices .file-row { border-bottom-color: rgba(58, 35, 24, 0.12); }
+.dalleh-prices .file-row { border-bottom-color: rgba(75, 47, 26, 0.12); }
 
 .dalleh-order { display: flex; }
 .dalleh-order .file-button {
@@ -171,14 +174,14 @@ body { background: var(--ds-page); }
     flex-direction: column;
     gap: 10px;
     padding: 14px;
-    border: 1px solid rgba(58, 35, 24, 0.14);
+    border: 1px solid rgba(75, 47, 26, 0.14);
     border-radius: 18px;
-    background: #fffdf9;
+    background: #f7f2e9;
     transition: border-color 120ms ease, box-shadow 120ms ease;
 }
 .dalleh-line.is-on {
-    border-color: rgba(168, 129, 63, 0.55);
-    box-shadow: 0 0 0 1px rgba(168, 129, 63, 0.18);
+    border-color: rgba(192, 154, 84, 0.55);
+    box-shadow: 0 0 0 1px rgba(192, 154, 84, 0.18);
 }
 .dalleh-line-head { display: flex; align-items: flex-start; gap: 14px; }
 .dalleh-thumb {
@@ -187,7 +190,7 @@ body { background: var(--ds-page); }
     height: 76px;
     border-radius: 14px;
     object-fit: cover;
-    background: #f2e9de;
+    background: #eee6db;
     display: block;
 }
 .dalleh-line-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
@@ -201,16 +204,16 @@ body { background: var(--ds-page); }
 }
 .dalleh-line-price { font-size: 16px; font-weight: 600; color: var(--dalleh-gold-deep); white-space: nowrap; }
 .dalleh-line-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.dalleh-line-note { font-size: 13px; color: rgba(58, 35, 24, 0.55); line-height: 1.6; }
+.dalleh-line-note { font-size: 13px; color: rgba(75, 47, 26, 0.55); line-height: 1.6; }
 
 .dalleh-roasts { display: flex; gap: 8px; }
 .dalleh-pill {
     flex: 1 1 0;
     height: 46px;
     padding: 0 4px;
-    border: 1px solid rgba(58, 35, 24, 0.2);
+    border: 1px solid rgba(75, 47, 26, 0.2);
     border-radius: 999px;
-    background: #fff;
+    background: var(--dalleh-cream-hi);
     font-family: inherit;
     font-size: 15px;
     color: var(--dalleh-brown);
@@ -221,9 +224,9 @@ body { background: var(--ds-page); }
 .dalleh-pill[aria-pressed="true"] {
     background: var(--dalleh-brown);
     border-color: var(--dalleh-brown);
-    color: #fdf7ee;
+    color: #eee6db;
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(58, 35, 24, 0.22);
+    box-shadow: 0 2px 8px rgba(75, 47, 26, 0.22);
 }
 
 .dalleh-toggle {
@@ -232,9 +235,9 @@ body { background: var(--ds-page); }
     gap: 8px;
     min-height: 46px;
     padding: 0 14px;
-    border: 1px solid rgba(58, 35, 24, 0.2);
+    border: 1px solid rgba(75, 47, 26, 0.2);
     border-radius: 999px;
-    background: #fff;
+    background: var(--dalleh-cream-hi);
     font-family: inherit;
     font-size: 14px;
     color: var(--dalleh-brown);
@@ -243,16 +246,16 @@ body { background: var(--ds-page); }
     transition: border-color 120ms ease, background 120ms ease;
 }
 .dalleh-toggle[aria-pressed="true"] {
-    border-color: rgba(168, 129, 63, 0.65);
-    background: rgba(168, 129, 63, 0.09);
+    border-color: rgba(192, 154, 84, 0.65);
+    background: rgba(192, 154, 84, 0.09);
 }
 .dalleh-toggle-box {
     width: 24px;
     height: 24px;
-    border: 1px solid rgba(58, 35, 24, 0.3);
+    border: 1px solid rgba(75, 47, 26, 0.3);
     border-radius: 7px;
-    background: #fff;
-    color: #fff;
+    background: var(--dalleh-cream-hi);
+    color: var(--dalleh-cream);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -263,14 +266,14 @@ body { background: var(--ds-page); }
     background: var(--dalleh-gold-deep);
     border-color: var(--dalleh-gold-deep);
 }
-.dalleh-toggle-extra { font-size: 13px; color: rgba(58, 35, 24, 0.55); }
+.dalleh-toggle-extra { font-size: 13px; color: rgba(75, 47, 26, 0.55); }
 
 .dalleh-qty {
     display: inline-flex;
     align-items: center;
     gap: 2px;
     padding: 3px;
-    border: 1px solid rgba(58, 35, 24, 0.2);
+    border: 1px solid rgba(75, 47, 26, 0.2);
     border-radius: 999px;
 }
 .dalleh-qty button {
@@ -296,7 +299,9 @@ body { background: var(--ds-page); }
     margin-block-start: 14px;
     padding: 16px 18px 18px;
     border-radius: 18px;
-    background: var(--dalleh-cream);
+    background: var(--dalleh-cream-hi);
+    border: 1px solid var(--dalleh-line);
+    box-shadow: 0 -8px 22px rgba(75,47,26,0.10);
     position: sticky;
     bottom: 8px;
 }
@@ -308,17 +313,17 @@ body { background: var(--ds-page); }
 }
 .dalleh-summary-lines { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .dalleh-summary-lines li { display: flex; align-items: baseline; gap: 8px; font-size: 14px; line-height: 1.7; }
-.dalleh-summary-q { color: rgba(58, 35, 24, 0.55); white-space: nowrap; }
+.dalleh-summary-q { color: rgba(75, 47, 26, 0.55); white-space: nowrap; }
 .dalleh-summary-n { flex: 1 1 auto; color: var(--dalleh-brown); }
 .dalleh-summary-p { white-space: nowrap; font-weight: 600; color: var(--dalleh-brown); }
-.dalleh-summary-empty { margin: 0; font-size: 14px; color: rgba(58, 35, 24, 0.6); }
+.dalleh-summary-empty { margin: 0; font-size: 14px; color: rgba(75, 47, 26, 0.6); }
 .dalleh-summary-total {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
     padding-block-start: 10px;
-    border-top: 1px solid rgba(58, 35, 24, 0.16);
+    border-top: 1px solid rgba(75, 47, 26, 0.16);
     font-size: 17px;
     font-weight: 600;
     color: var(--dalleh-brown);
@@ -329,23 +334,23 @@ body { background: var(--ds-page); }
     flex-direction: column;
     gap: 8px;
     padding: 12px 14px;
-    border: 1px solid rgba(58, 35, 24, 0.14);
+    border: 1px solid rgba(75, 47, 26, 0.14);
     border-radius: 14px;
-    background: #fffdf9;
+    background: #f7f2e9;
     color: var(--dalleh-brown);
 }
 .dalleh-delivery-title { font-family: var(--file-font-display); font-size: 15px; line-height: 1.6; font-weight: 600; }
 .dalleh-delivery-list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-inline-start: 22px; font-size: 13px; line-height: 1.75; }
 .dalleh-delivery-list li { padding-inline-start: 2px; }
-.dalleh-summary-hint { font-size: 13px; text-align: center; color: rgba(58, 35, 24, 0.65); }
+.dalleh-summary-hint { font-size: 13px; text-align: center; color: rgba(75, 47, 26, 0.65); }
 
 /* The disabled send button still has to be readable: it is the state every
    customer sees before choosing anything. */
 .dalleh-summary .file-button:disabled {
     opacity: 1;
-    background: rgba(58, 35, 24, 0.09);
+    background: rgba(75, 47, 26, 0.09);
     border-color: transparent;
-    color: rgba(58, 35, 24, 0.55);
+    color: rgba(75, 47, 26, 0.55);
 }
 
 /* ── Wholesale / shops ─────────────────────────────────────────────────
@@ -359,40 +364,40 @@ body { background: var(--ds-page); }
     padding: 18px;
     border-radius: 20px;
     background: var(--dalleh-brown);
-    color: #f7efe3;
+    color: #eee6db;
 }
-.dalleh-ws-lede { margin: 0; font-size: 14px; line-height: 1.75; color: rgba(247, 239, 227, 0.85); }
+.dalleh-ws-lede { margin: 0; font-size: 14px; line-height: 1.75; color: rgba(238, 230, 219, 0.85); }
 .dalleh-field { display: flex; flex-direction: column; gap: 6px; }
-.dalleh-label { font-size: 13px; font-weight: 600; color: rgba(247, 239, 227, 0.9); }
+.dalleh-label { font-size: 13px; font-weight: 600; color: rgba(238, 230, 219, 0.9); }
 .dalleh-input {
     width: 100%;
     min-height: 46px;
     padding: 10px 14px;
-    border: 1px solid rgba(247, 239, 227, 0.4);
+    border: 1px solid rgba(238, 230, 219, 0.4);
     border-radius: 12px;
-    background: #fffdf9;
+    background: #f7f2e9;
     color: var(--dalleh-brown);
     font-family: inherit;
     font-size: 16px;
     line-height: 1.6;
     box-sizing: border-box;
 }
-.dalleh-input::placeholder { color: rgba(58, 35, 24, 0.4); }
+.dalleh-input::placeholder { color: rgba(75, 47, 26, 0.4); }
 .dalleh-textarea { min-height: 92px; resize: vertical; }
 .dalleh-ws-roasts { display: flex; gap: 8px; }
 .dalleh-wholesale .dalleh-pill {
-    background: rgba(255, 253, 249, 0.12);
-    border-color: rgba(247, 239, 227, 0.4);
-    color: #f7efe3;
+    background: rgba(247, 242, 233, 0.12);
+    border-color: rgba(238, 230, 219, 0.4);
+    color: #eee6db;
 }
 .dalleh-wholesale .dalleh-pill[aria-pressed="true"] {
-    background: #f7efe3;
-    border-color: #f7efe3;
+    background: #eee6db;
+    border-color: #eee6db;
     color: var(--dalleh-brown);
     box-shadow: none;
 }
-.dalleh-ws-note { margin: 0; font-size: 12.5px; color: rgba(247, 239, 227, 0.72); }
-.dalleh-ws-hint { margin: 0; font-size: 13px; text-align: center; color: rgba(247, 239, 227, 0.75); }
+.dalleh-ws-note { margin: 0; font-size: 12.5px; color: rgba(238, 230, 219, 0.72); }
+.dalleh-ws-hint { margin: 0; font-size: 13px; text-align: center; color: rgba(238, 230, 219, 0.75); }
 .dalleh-ws-button {
     display: flex;
     align-items: center;
@@ -401,7 +406,7 @@ body { background: var(--ds-page); }
     padding: 0 18px;
     border: 0;
     border-radius: 999px;
-    background: #f7efe3;
+    background: #eee6db;
     color: var(--dalleh-brown);
     font-family: inherit;
     font-size: 16px;
@@ -411,8 +416,8 @@ body { background: var(--ds-page); }
     -webkit-tap-highlight-color: transparent;
 }
 .dalleh-ws-button:disabled {
-    background: rgba(247, 239, 227, 0.22);
-    color: rgba(247, 239, 227, 0.6);
+    background: rgba(238, 230, 219, 0.22);
+    color: rgba(238, 230, 219, 0.6);
     cursor: default;
 }
 
@@ -422,14 +427,14 @@ body { background: var(--ds-page); }
     flex-direction: column;
     gap: 9px;
     padding: 12px;
-    border: 1px dashed rgba(168, 129, 63, 0.55);
+    border: 1px dashed rgba(192, 154, 84, 0.55);
     border-radius: 12px;
-    background: rgba(168, 129, 63, 0.07);
+    background: rgba(192, 154, 84, 0.07);
 }
 .dalleh-gift-head { font-size: 14px; font-weight: 600; color: var(--dalleh-brown); line-height: 1.6; }
 .dalleh-gift-head strong { color: var(--dalleh-gold-deep); }
 .dalleh-gift-row { display: flex; align-items: center; gap: 10px; }
-.dalleh-gift-label { flex: 0 0 auto; min-width: 44px; font-size: 12.5px; color: rgba(58, 35, 24, 0.6); }
+.dalleh-gift-label { flex: 0 0 auto; min-width: 44px; font-size: 12.5px; color: rgba(75, 47, 26, 0.6); }
 .dalleh-gift-pills { display: flex; gap: 8px; flex: 1 1 auto; }
 .dalleh-summary-lines li.is-gift .dalleh-summary-q,
 .dalleh-summary-lines li.is-gift .dalleh-summary-n,
@@ -445,9 +450,9 @@ body { background: var(--ds-page); }
 }
 
 /* ── قاعدة الصفحة الثابتة ─────────────────────────────────────────── */
-html, body { margin: 0; min-height: 100%; background: #f4efec; }
+html, body { margin: 0; min-height: 100%; background: #eee6db; }
 body { font-family: var(--file-font-text); color: var(--dalleh-brown); }
-.dl-card { background: #fff; max-width: 1040px; margin: 0 auto; padding: 24px 24px 44px; }
+.dl-card { background: var(--dalleh-cream-hi); max-width: 1040px; margin: 0 auto; padding: 24px 24px 44px; }
 .dl-card > * { max-width: 700px; margin-inline: auto; }
 .dl-title { font-family: "Dalleh Script", serif; font-weight: 700; font-size: 60px; line-height: 1.5; color: var(--dalleh-gold); margin: 0; }
 .dl-fact { font-family: "Dalleh Serif", serif; font-size: 16px; letter-spacing: 0.26em; text-indent: 0.26em; color: var(--dalleh-brown); margin: 4px 0 0; }
@@ -455,87 +460,87 @@ body { font-family: var(--file-font-text); color: var(--dalleh-brown); }
 .dl-h2 { font-family: var(--file-font-display); font-size: 21px; font-weight: 600; line-height: 1.5; margin: 34px 0 12px; }
 .dl-hero { width: 100%; border-radius: 24px; display: block; }
 .dl-facts { margin: 14px 0 0; display: flex; flex-direction: column; }
-.dl-facts > div { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #eae9ea; font-size: 14px; line-height: 1.75; }
-.dl-facts dt { color: #585254; min-width: 110px; margin: 0; }
+.dl-facts > div { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--dalleh-line); font-size: 14px; line-height: 1.75; }
+.dl-facts dt { color: #6d4a2b; min-width: 110px; margin: 0; }
 .dl-facts dd { margin: 0; font-weight: 600; }
 .dl-prices { display: flex; flex-direction: column; }
-.dl-prow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(58,35,24,0.12); font-size: 14px; line-height: 1.7; }
+.dl-prow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(75,47,26,0.12); font-size: 14px; line-height: 1.7; }
 .dl-prow:last-child { border-bottom: 0; }
 .dl-prow b { font-weight: 600; }
 .dl-prow span:last-child { font-weight: 600; color: var(--dalleh-gold-deep); white-space: nowrap; }
-.dl-caption { font-size: 13px; line-height: 21px; color: #585254; margin: 10px 0 0; }
+.dl-caption { font-size: 13px; line-height: 21px; color: #6d4a2b; margin: 10px 0 0; }
 .dl-reasons { margin: 0; padding-inline-start: 22px; font-size: 14px; line-height: 1.9; }
-.dl-closing { font-size: 13px; line-height: 1.75; color: #585254; margin-top: 34px; }
+.dl-closing { font-size: 13px; line-height: 1.75; color: #6d4a2b; margin-top: 34px; }
 @media (min-width: 768px) {
     .dl-card { padding: 36px 36px 56px; }
     .dl-title { font-size: 76px; }
     .dl-fact { font-size: 18px; }
 }
 
-.dl-hint { font-size: 13px; line-height: 1.7; text-align: center; color: rgba(58,35,24,0.75); margin: 8px 0 0; }
+.dl-hint { font-size: 13px; line-height: 1.7; text-align: center; color: rgba(75,47,26,0.75); margin: 8px 0 0; }
 .dalleh-order .file-button.is-idle {
-    background: rgba(58,35,24,0.09);
+    background: rgba(75,47,26,0.09);
     border-color: transparent;
-    color: rgba(58,35,24,0.55);
+    color: rgba(75,47,26,0.55);
 }
 
 /* ── الهيكل الجديد: هيدر، هيرو، كروت، سلة ─────────────────────────── */
-body { background: #f4efec; }
-.dl-head { background: #fff; border-bottom: 1px solid rgba(58,35,24,0.1); }
-.dl-topbar { background: var(--dalleh-brown); color: #f7efe3; font-size: 12px; text-align: center; padding: 7px 12px; letter-spacing: 0.01em; }
+body { background: #eee6db; }
+.dl-head { background: var(--dalleh-cream-hi); border-bottom: 1px solid rgba(75,47,26,0.1); }
+.dl-topbar { background: var(--dalleh-brown); color: #eee6db; font-size: 12px; text-align: center; padding: 7px 12px; letter-spacing: 0.01em; }
 .dl-nav { display: flex; align-items: center; gap: 14px; padding: 12px 18px; max-width: 1040px; margin: 0 auto; }
 .dl-logo { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
 .dl-logo-ar { font-family: "Dalleh Script", serif; font-weight: 700; font-size: 30px; line-height: 1.2; color: var(--dalleh-gold); }
 .dl-logo-la { font-family: "Dalleh Serif", serif; font-size: 11px; letter-spacing: 0.24em; color: var(--dalleh-brown); }
 .dl-links { display: flex; gap: 16px; margin-inline-start: auto; }
 .dl-links a { font-size: 14px; color: var(--dalleh-brown); text-decoration: none; }
-.dl-cartbtn { display: inline-flex; align-items: center; gap: 6px; background: var(--dalleh-cream); border: 1px solid rgba(168,129,63,0.45); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--dalleh-brown); text-decoration: none; }
-.dl-cartbtn b { background: var(--dalleh-gold-deep); color: #fff; border-radius: 999px; min-width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+.dl-cartbtn { display: inline-flex; align-items: center; gap: 6px; background: var(--dalleh-cream); border: 1px solid rgba(192,154,84,0.45); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--dalleh-brown); text-decoration: none; }
+.dl-cartbtn b { background: var(--dalleh-gold-deep); color: var(--dalleh-cream); border-radius: 999px; min-width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
 
 .dl-hero { border-radius: 0; background: var(--dalleh-cream); text-align: center; padding: 34px 20px 30px; }
 .dl-hero-mark { font-family: "Dalleh Script", serif; font-weight: 700; font-size: 62px; line-height: 1.3; color: var(--dalleh-gold); }
 .dl-hero-la { font-family: "Dalleh Serif", serif; font-size: 12px; letter-spacing: 0.3em; text-indent: 0.3em; color: var(--dalleh-brown); margin-top: 2px; }
 .dl-hero-tag { font-size: 15px; line-height: 1.9; margin: 14px auto 0; max-width: 420px; }
-.dl-hero-cta { display: inline-block; margin-top: 18px; background: var(--dalleh-brown); color: #fdf7ee; border-radius: 999px; padding: 13px 26px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.dl-hero-cta { display: inline-block; margin-top: 18px; background: var(--dalleh-brown); color: #eee6db; border-radius: 999px; padding: 13px 26px; font-size: 15px; font-weight: 600; text-decoration: none; }
 
 .dl-values { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 0; max-width: 1040px; margin: 0 auto; }
-.dl-value { display: flex; align-items: flex-start; gap: 12px; background: #fff; border: 1px solid rgba(58,35,24,0.12); border-radius: 14px; padding: 12px 14px; }
+.dl-value { display: flex; align-items: flex-start; gap: 12px; background: var(--dalleh-cream-hi); border: 1px solid rgba(75,47,26,0.12); border-radius: 14px; padding: 12px 14px; }
 .dl-value-n { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--dalleh-cream); color: var(--dalleh-gold-deep); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
 .dl-value b { display: block; font-size: 14px; }
-.dl-value small { display: block; font-size: 12.5px; line-height: 1.7; color: #585254; margin-top: 2px; }
+.dl-value small { display: block; font-size: 12.5px; line-height: 1.7; color: #6d4a2b; margin-top: 2px; }
 
 .dl-sec { max-width: 1040px; margin: 0 auto; padding: 6px 18px 0; }
 .dl-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.dl-card { display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(58,35,24,0.12); border-radius: 16px; padding: 10px; }
+.dl-card { display: flex; flex-direction: column; background: var(--dalleh-cream-hi); border: 1px solid rgba(75,47,26,0.12); border-radius: 16px; padding: 10px; }
 .dl-card-frame { background: var(--dalleh-cream); border-radius: 12px; overflow: hidden; }
 .dl-card-img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
 .dl-card-name { font-family: var(--file-font-display); font-size: 15px; font-weight: 600; line-height: 1.5; margin-top: 8px; }
-.dl-card-weight { font-size: 12px; color: #585254; }
+.dl-card-weight { font-size: 12px; color: #6d4a2b; }
 .dl-card-roasts { display: flex; gap: 4px; margin-top: 8px; }
-.dl-chip { flex: 1 1 0; min-height: 34px; border: 1px solid rgba(58,35,24,0.2); border-radius: 999px; background: #fff; font-family: inherit; font-size: 12.5px; color: var(--dalleh-brown); cursor: pointer; }
-.dl-chip[aria-pressed="true"] { background: var(--dalleh-brown); border-color: var(--dalleh-brown); color: #fdf7ee; font-weight: 600; }
-.dl-card-extra { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin-top: 6px; padding: 0 10px; border: 1px solid rgba(58,35,24,0.2); border-radius: 999px; background: #fff; font-family: inherit; font-size: 12px; color: var(--dalleh-brown); cursor: pointer; }
-.dl-card-extra[aria-pressed="true"] { border-color: rgba(168,129,63,0.65); background: rgba(168,129,63,0.09); }
-.dl-box { width: 18px; height: 18px; border: 1px solid rgba(58,35,24,0.3); border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; }
+.dl-chip { flex: 1 1 0; min-height: 34px; border: 1px solid rgba(75,47,26,0.2); border-radius: 999px; background: var(--dalleh-cream-hi); font-family: inherit; font-size: 12.5px; color: var(--dalleh-brown); cursor: pointer; }
+.dl-chip[aria-pressed="true"] { background: var(--dalleh-brown); border-color: var(--dalleh-brown); color: #eee6db; font-weight: 600; }
+.dl-card-extra { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin-top: 6px; padding: 0 10px; border: 1px solid rgba(75,47,26,0.2); border-radius: 999px; background: var(--dalleh-cream-hi); font-family: inherit; font-size: 12px; color: var(--dalleh-brown); cursor: pointer; }
+.dl-card-extra[aria-pressed="true"] { border-color: rgba(192,154,84,0.65); background: rgba(192,154,84,0.09); }
+.dl-box { width: 18px; height: 18px; border: 1px solid rgba(75,47,26,0.3); border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: var(--dalleh-cream); }
 .dl-card-extra[aria-pressed="true"] .dl-box { background: var(--dalleh-gold-deep); border-color: var(--dalleh-gold-deep); }
 .dl-card-price { font-size: 17px; font-weight: 600; color: var(--dalleh-gold-deep); margin-top: 8px; }
-.dl-card-note { font-size: 11.5px; color: #585254; margin-top: 2px; }
-.dl-add { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; margin-top: 10px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--dalleh-brown); color: #fdf7ee; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.dl-card-note { font-size: 11.5px; color: #6d4a2b; margin-top: 2px; }
+.dl-add { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; margin-top: 10px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--dalleh-brown); color: #eee6db; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .dl-add-plus { font-size: 17px; line-height: 1; }
 
 .dl-cart { display: flex; flex-direction: column; gap: 8px; }
-.dl-cart-empty { font-size: 13.5px; color: #585254; margin: 0; }
-.dl-cart-line { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid rgba(58,35,24,0.12); border-radius: 12px; padding: 10px 12px; }
+.dl-cart-empty { font-size: 13.5px; color: #6d4a2b; margin: 0; }
+.dl-cart-line { display: flex; align-items: center; gap: 10px; background: var(--dalleh-cream-hi); border: 1px solid rgba(75,47,26,0.12); border-radius: 12px; padding: 10px 12px; }
 .dl-cart-info { flex: 1 1 auto; min-width: 0; }
 .dl-cart-info b { display: block; font-size: 14px; }
-.dl-cart-info small { display: block; font-size: 12px; color: #585254; }
+.dl-cart-info small { display: block; font-size: 12px; color: #6d4a2b; }
 .dl-cart-amount { font-size: 14px; font-weight: 600; white-space: nowrap; }
 
-.dl-foot { margin-top: 30px; background: var(--dalleh-brown); color: #f7efe3; text-align: center; padding: 26px 18px 30px; }
-.dl-foot-brand { font-family: "Dalleh Script", serif; font-size: 26px; color: #e8c98f; }
-.dl-foot p { font-size: 12.5px; line-height: 1.9; margin: 6px 0 0; color: rgba(247,239,227,0.85); }
-.dl-foot a { color: #e8c98f; }
-.dl-foot-note { font-size: 11.5px; color: rgba(247,239,227,0.6) !important; }
+.dl-foot { margin-top: 30px; background: var(--dalleh-brown); color: #eee6db; text-align: center; padding: 26px 18px 30px; }
+.dl-foot-brand { font-family: "Dalleh Script", serif; font-size: 26px; color: #c09a54; }
+.dl-foot p { font-size: 12.5px; line-height: 1.9; margin: 6px 0 0; color: rgba(238,230,219,0.85); }
+.dl-foot a { color: #c09a54; }
+.dl-foot-note { font-size: 11.5px; color: rgba(238,230,219,0.6) !important; }
 
 @media (min-width: 720px) {
     .dl-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -549,10 +554,10 @@ body { background: #f4efec; }
 .dalleh-order .file-button {
     display: flex; align-items: center; justify-content: center;
     width: 100%; min-height: 52px; border-radius: 999px;
-    background: var(--dalleh-brown); color: #fdf7ee;
+    background: var(--dalleh-brown); color: #eee6db;
     font-family: inherit; font-size: 16px; font-weight: 600; text-decoration: none;
 }
-.dalleh-order .file-button.is-idle { background: rgba(58,35,24,0.09); color: rgba(58,35,24,0.55); }
+.dalleh-order .file-button.is-idle { background: rgba(75,47,26,0.09); color: rgba(75,47,26,0.55); }
 
 @media (max-width: 719px) {
     .dl-nav { flex-wrap: wrap; }
@@ -562,34 +567,88 @@ body { background: #f4efec; }
 }
 
 /* شريط العنوان تحت الهيدر — زي الكافي، بلون دَلّه. */
-.dl-hero { background: var(--dalleh-cream); border-top: 1px solid rgba(168,129,63,0.35); border-bottom: 1px solid rgba(168,129,63,0.35); text-align: center; padding: 20px 18px; }
+.dl-hero { background: var(--dalleh-cream); border-top: 1px solid rgba(192,154,84,0.35); border-bottom: 1px solid rgba(192,154,84,0.35); text-align: center; padding: 20px 18px; }
 .dl-headline { margin: 0; font-family: var(--file-font-display); font-size: 26px; line-height: 1.5; font-weight: 700; color: var(--dalleh-brown); }
 
 
 /* كارت الشحن — زي الكافي، بلون دَلّه. */
 .dl-ship { max-width: 1040px; margin: 20px auto 0; padding: 0 18px; display: block; background: none; border: 0; }
-.dl-ship-card { background: #fff; border: 1px solid rgba(58,35,24,0.10); border-radius: 18px; padding: 12px 14px 11px; }
+.dl-ship-card { background: var(--dalleh-cream-hi); border: 1px solid rgba(75,47,26,0.10); border-radius: 18px; padding: 12px 14px 11px; }
 .dl-ship-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .dl-ship-badge { background: var(--dalleh-brown); color: var(--dalleh-cream); border-radius: 13px; padding: 8px 15px 9px; }
 .dl-ship-badge b { display: block; font-size: 20px; font-weight: 700; line-height: 1.25; }
-.dl-ship-badge span { display: block; margin-top: 1px; font-size: 12.5px; color: rgba(245,238,226,0.88); }
+.dl-ship-badge span { display: block; margin-top: 1px; font-size: 12.5px; color: rgba(238,230,219,0.88); }
 .dl-ship-trucks { display: flex; align-items: center; gap: 5px; color: var(--dalleh-gold-deep); flex: 0 0 auto; }
 .dl-ship-trucks svg { width: 37px; height: 22px; }
 .dl-ship-trucks svg:nth-child(2) { opacity: 0.9; }
 .dl-ship-trucks svg:nth-child(3) { opacity: 0.78; }
-.dl-ship-sub { margin: 9px 2px 0; font-size: 12px; line-height: 1.6; color: #7a5a3a; }
+.dl-ship-sub { margin: 9px 2px 0; font-size: 12px; line-height: 1.6; color: #6d4a2b; }
 
 /* سطور ملخص الطلب (اتشالت بالغلط مع تعديل الباند القديم، رجّعناها). */
-.dalleh-summary-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 2px; font-size: 14px; color: var(--dalleh-brown); border-top: 1px solid rgba(58,35,24,0.10); margin-top: 8px; }
+.dalleh-summary-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 2px; font-size: 14px; color: var(--dalleh-brown); border-top: 1px solid rgba(75,47,26,0.10); margin-top: 8px; }
 .dalleh-summary-row span:last-child { font-weight: 600; }
 .dalleh-summary-row span.is-free { color: #2f7a4f; }
-.dalleh-summary-total.is-grand { border-top: 1px solid rgba(58,35,24,0.18); margin-top: 6px; padding-top: 10px; }
+.dalleh-summary-total.is-grand { border-top: 1px solid rgba(75,47,26,0.18); margin-top: 6px; padding-top: 10px; }
 .dalleh-summary-note { margin: 4px 0 0; font-size: 12.5px; color: var(--dalleh-gold-deep); }
 
 /* رجّعنا دول كمان — اتشالوا مع الباند القديم بالغلط. */
-.dl-hero .dl-hero-tag { margin: 6px 0 0; font-size: 13.5px; color: #7a5a3a; }
+.dl-hero .dl-hero-tag { margin: 6px 0 0; font-size: 13.5px; color: #6d4a2b; }
 @media (max-width: 719px) {
   .dl-headline { font-size: 22px; }
+}
+
+/* ── الباكيت: طريقة التحضير والمعلومات — بنفس ترتيب الباكيت ونفس كلماته ── */
+.dl-pack { padding-top: 30px; }
+.dl-pack-tag {
+    margin: 0; text-align: center;
+    font-family: "Dalleh Script", var(--file-font-display);
+    font-size: 25px; line-height: 1.7; font-weight: 700;
+    color: var(--dalleh-gold);
+}
+.dl-pack-rule { width: 96px; height: 1px; margin: 6px auto 0; background: rgba(192,154,84,0.55); }
+.dl-pack-card {
+    background: var(--dalleh-cream-hi);
+    border: 1px solid var(--dalleh-line);
+    border-radius: 18px;
+    padding: 14px 16px 12px;
+    margin-top: 14px;
+}
+.dl-pack-head {
+    display: inline-block; margin: 0 0 8px;
+    background: var(--dalleh-brown); color: var(--dalleh-cream);
+    border-radius: 999px; padding: 5px 14px 6px;
+    font-family: var(--file-font-display); font-size: 13px; font-weight: 600; line-height: 1.4;
+}
+.dl-steps { list-style: none; margin: 0; padding: 0; counter-reset: dlstep; }
+.dl-steps li {
+    counter-increment: dlstep; position: relative;
+    padding: 7px 32px 7px 0;
+    font-size: 13.5px; line-height: 1.7;
+    border-bottom: 1px solid var(--dalleh-line);
+}
+.dl-steps li:last-child { border-bottom: 0; padding-bottom: 2px; }
+.dl-steps li::before {
+    content: counter(dlstep);
+    position: absolute; inset-inline-start: 0; top: 8px;
+    width: 21px; height: 21px; border-radius: 50%;
+    background: var(--dalleh-cream); border: 1px solid rgba(192,154,84,0.6);
+    color: var(--dalleh-gold-deep);
+    font-size: 11.5px; font-weight: 600; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+}
+.dl-info dl { margin: 0; }
+.dl-info dl > div {
+    display: flex; gap: 10px; align-items: baseline;
+    padding: 7px 0; border-bottom: 1px solid var(--dalleh-line);
+    font-size: 13px; line-height: 1.7;
+}
+.dl-info dl > div:last-child { border-bottom: 0; padding-bottom: 2px; }
+.dl-info dt { flex: 0 0 auto; min-width: 84px; color: var(--dalleh-ink-soft); }
+.dl-info dd { margin: 0; font-weight: 600; }
+@media (min-width: 720px) {
+    .dl-pack-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; align-items: start; }
+    .dl-pack-card { margin-top: 14px; }
+    .dl-pack-tag { font-size: 30px; }
 }
 
 </style>
@@ -618,7 +677,7 @@ body { background: #f4efec; }
 <section class="dl-values">
   <div class="dl-value"><span class="dl-value-n">1</span><div><b>توصيل لكل المحافظات</b><small>الشحن <span id="shipValue">50</span> جنيه لكل المحافظات</small></div></div>
   <div class="dl-value"><span class="dl-value-n">2</span><div><b>شربين والمناطق المجاورة</b><small>توصيل في نفس اليوم، ومجاني مع كل كيلو</small></div></div>
-  <div class="dl-value"><span class="dl-value-n">3</span><div><b>الدفع عند الاستلام</b><small>التوصيل للمحافظات من 2 لـ 4 أيام عمل</small></div></div>
+  <div class="dl-value"><span class="dl-value-n">3</span><div><b>الدفع عند الاستلام</b><small>تدفع لما الطلب يوصلك، مفيش دفع مقدم</small></div></div>
 </section>
 
 <section class="dl-sec" id="coffee">
@@ -658,6 +717,35 @@ body { background: #f4efec; }
     <div class="dalleh-summary-total is-grand"><span>الإجمالي مع الشحن</span><span id="grand">0 جم</span></div>
     <div class="dalleh-order"><a class="file-button is-pill" data-variant="primary" id="send" href="#" aria-disabled="true">أرسل الطلب على واتساب</a></div>
     <p class="dl-hint" id="sendHint" hidden>اختار منتج الأول من فوق، وبعدين ابعت الطلب.</p>
+  </div>
+</section>
+
+<section class="dl-sec dl-pack" id="pack">
+  <p class="dl-pack-tag">دَلّه ... بداية المذاق الحقيقي</p>
+  <div class="dl-pack-rule" aria-hidden="true"></div>
+  <div class="dl-pack-grid">
+    <div class="dl-pack-card">
+      <h2 class="dl-pack-head">طريقة التحضير</h2>
+      <ol class="dl-steps">
+        <li>أضف الماء البارد إلى الإبريق</li>
+        <li>أضف قهوة دلة والسكر حسب الرغبة</li>
+        <li>حرك المزيج جيداً قبل وضعه على النار</li>
+        <li>ضع الإبريق على نار هادئة حتى تبدأ الرغوة بالارتفاع</li>
+        <li>وزع جزءاً من الرغوة في الفنجان</li>
+        <li>أعد الإبريق للنار لبضع ثوان</li>
+        <li>ثم اسكب القهوة برفق واستمتع بمذاق غني وأصيل</li>
+      </ol>
+    </div>
+    <div class="dl-pack-card dl-info">
+      <h2 class="dl-pack-head">معلومات</h2>
+      <dl>
+        <div><dt>المكونات</dt><dd>مزيج من حبوب قهوة الأرابيكا والروبوستا</dd></div>
+        <div><dt>التخزين</dt><dd>يحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس والرطوبة</dd></div>
+        <div><dt>بلد المنشأ</dt><dd>حبوب مستوردة مختارة بعناية</dd></div>
+        <div><dt>مكان التعبئة والتغليف</dt><dd>شربين - محافظة الدقهلية - مصر</dd></div>
+        <div><dt>الصلاحية</dt><dd>18 شهر من تاريخ الإنتاج</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
@@ -710,7 +798,8 @@ body { background: #f4efec; }
     ];
 
     var prices = {}, ship = SHIP_DEFAULT, live = false;
-    var pick = { s100: 'medium', s250: 'medium', kg: 'medium' };
+    /* التحميص الافتراضي يطابق الباكيت في صورة الكارت: 100 جم غامق، 250 جم وسط، الكيلو غامق. */
+    var pick = { s100: 'dark', s250: 'medium', kg: 'dark' };
     var pickCardamom = { s100: false, s250: false, kg: false };
     var cart = [];  // { key, roast, cardamom, qty }
     var giftType = 'سادة', giftRoast = 'وسط', wsRoast = 'وسط';
