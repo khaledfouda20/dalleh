@@ -565,27 +565,32 @@ body { background: #f4efec; }
 .dl-hero { background: var(--dalleh-cream); border-top: 1px solid rgba(168,129,63,0.35); border-bottom: 1px solid rgba(168,129,63,0.35); text-align: center; padding: 20px 18px; }
 .dl-headline { margin: 0; font-family: var(--file-font-display); font-size: 26px; line-height: 1.5; font-weight: 700; color: var(--dalleh-brown); }
 
-/* باند الشحن بأيقونات العربيات. */
-.dl-ship { display: flex; align-items: center; gap: 14px; max-width: 1040px; margin: 22px auto 0; padding: 14px 18px; background: #fff; border-top: 1px solid rgba(58,35,24,0.12); border-bottom: 1px solid rgba(58,35,24,0.12); }
-.dl-trucks { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; }
-.dl-trucks svg .win { fill: #fff; }
-.dl-trucks svg { width: 38px; height: 22px; fill: var(--dalleh-gold-deep); opacity: 0.85; }
-.dl-trucks svg:nth-child(2) { opacity: 1; }
-.dl-trucks svg:nth-child(3) { opacity: 0.7; }
-.dl-ship-text { margin: 0; font-size: 13px; line-height: 1.75; color: var(--dalleh-brown); }
-@media (max-width: 719px) {
-  .dl-headline { font-size: 22px; }
-}
 
-.dl-hero .dl-hero-tag { margin: 6px 0 0; font-size: 13.5px; color: #7a5a3a; }
+/* كارت الشحن — زي الكافي، بلون دَلّه. */
+.dl-ship { max-width: 1040px; margin: 20px auto 0; padding: 0 18px; display: block; background: none; border: 0; }
+.dl-ship-card { background: #fff; border: 1px solid rgba(58,35,24,0.10); border-radius: 18px; padding: 12px 14px 11px; }
+.dl-ship-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dl-ship-badge { background: var(--dalleh-brown); color: var(--dalleh-cream); border-radius: 13px; padding: 8px 15px 9px; }
+.dl-ship-badge b { display: block; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.dl-ship-badge span { display: block; margin-top: 1px; font-size: 12.5px; color: rgba(245,238,226,0.88); }
+.dl-ship-trucks { display: flex; align-items: center; gap: 5px; color: var(--dalleh-gold-deep); flex: 0 0 auto; }
+.dl-ship-trucks svg { width: 37px; height: 22px; }
+.dl-ship-trucks svg:nth-child(2) { opacity: 0.9; }
+.dl-ship-trucks svg:nth-child(3) { opacity: 0.78; }
+.dl-ship-sub { margin: 9px 2px 0; font-size: 12px; line-height: 1.6; color: #7a5a3a; }
 
+/* سطور ملخص الطلب (اتشالت بالغلط مع تعديل الباند القديم، رجّعناها). */
 .dalleh-summary-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 2px; font-size: 14px; color: var(--dalleh-brown); border-top: 1px solid rgba(58,35,24,0.10); margin-top: 8px; }
 .dalleh-summary-row span:last-child { font-weight: 600; }
 .dalleh-summary-row span.is-free { color: #2f7a4f; }
 .dalleh-summary-total.is-grand { border-top: 1px solid rgba(58,35,24,0.18); margin-top: 6px; padding-top: 10px; }
 .dalleh-summary-note { margin: 4px 0 0; font-size: 12.5px; color: var(--dalleh-gold-deep); }
-.dl-ship-text b { display: block; font-size: 14.5px; font-weight: 700; color: var(--dalleh-brown); }
-.dl-ship-text span { display: block; margin-top: 2px; }
+
+/* رجّعنا دول كمان — اتشالوا مع الباند القديم بالغلط. */
+.dl-hero .dl-hero-tag { margin: 6px 0 0; font-size: 13.5px; color: #7a5a3a; }
+@media (max-width: 719px) {
+  .dl-headline { font-size: 22px; }
+}
 
 </style>
 </head>
@@ -628,12 +633,16 @@ body { background: #f4efec; }
 </section>
 
 <section class="dl-ship" aria-label="الشحن والتوصيل">
-  <div class="dl-trucks" aria-hidden="true">
-    <svg viewBox="0 0 52 30"><rect x="1" y="7" width="24" height="13" rx="2"/><path d="M27 12h8l6 6.5V20H27z"/><rect class="win" x="29.5" y="13.5" width="5" height="4" rx="1"/><circle cx="12" cy="23" r="4"/><circle cx="37" cy="23" r="4"/><circle class="win" cx="12" cy="23" r="1.4"/><circle class="win" cx="37" cy="23" r="1.4"/></svg>
-    <svg viewBox="0 0 52 30"><rect x="1" y="7" width="24" height="13" rx="2"/><path d="M27 12h8l6 6.5V20H27z"/><rect class="win" x="29.5" y="13.5" width="5" height="4" rx="1"/><circle cx="12" cy="23" r="4"/><circle cx="37" cy="23" r="4"/><circle class="win" cx="12" cy="23" r="1.4"/><circle class="win" cx="37" cy="23" r="1.4"/></svg>
-    <svg viewBox="0 0 52 30"><rect x="1" y="7" width="24" height="13" rx="2"/><path d="M27 12h8l6 6.5V20H27z"/><rect class="win" x="29.5" y="13.5" width="5" height="4" rx="1"/><circle cx="12" cy="23" r="4"/><circle cx="37" cy="23" r="4"/><circle class="win" cx="12" cy="23" r="1.4"/><circle class="win" cx="37" cy="23" r="1.4"/></svg>
+  <div class="dl-ship-card">
+    <div class="dl-ship-main">
+      <div class="dl-ship-badge">
+        <b id="shipHead">شحن مجاني</b>
+        <span id="shipCond">للطلبات فوق 1000 جنيه</span>
+      </div>
+      <div class="dl-ship-trucks" aria-hidden="true"><svg viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h19v13H3z"/><path d="M22 11h8l6 6v3H22z"/><circle cx="12" cy="22" r="3"/><circle cx="33" cy="22" r="3"/></svg><svg viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h19v13H3z"/><path d="M22 11h8l6 6v3H22z"/><circle cx="12" cy="22" r="3"/><circle cx="33" cy="22" r="3"/></svg><svg viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h19v13H3z"/><path d="M22 11h8l6 6v3H22z"/><circle cx="12" cy="22" r="3"/><circle cx="33" cy="22" r="3"/></svg></div>
+    </div>
+    <p class="dl-ship-sub" id="shipText"></p>
   </div>
-  <p class="dl-ship-text" id="shipText"></p>
 </section>
 
 <section class="dl-sec" id="order">
@@ -984,14 +993,18 @@ body { background: #f4efec; }
     }
 
     function renderShipBanner() {
-        var node = document.getElementById('shipText');
-        if (!node) return;
-        node.innerHTML = '';
+        var head = document.getElementById('shipHead');
+        var cond = document.getElementById('shipCond');
+        var sub = document.getElementById('shipText');
+        if (!head || !cond || !sub) return;
         if (FREE_SHIP_OVER) {
-            node.appendChild(el('b', null, 'شحن مجاني للطلبات فوق ' + FREE_SHIP_OVER + ' جنيه'));
-            node.appendChild(el('span', null, 'تحت كده الشحن ' + egp(ship) + ' جنيه لكل المحافظات، ومجاني مع كل كيلو في شربين.'));
+            head.textContent = 'شحن مجاني';
+            cond.textContent = 'للطلبات فوق ' + FREE_SHIP_OVER + ' جنيه';
+            sub.textContent = 'تحت كده الشحن ' + egp(ship) + ' جنيه لكل المحافظات، ومجاني مع كل كيلو في شربين.';
         } else {
-            node.appendChild(el('span', null, 'الشحن ' + egp(ship) + ' جنيه لكل المحافظات، ومجاني مع كل كيلو في شربين.'));
+            head.textContent = 'الشحن ' + egp(ship) + ' جنيه';
+            cond.textContent = 'لكل المحافظات';
+            sub.textContent = 'ومجاني مع كل كيلو في شربين والأماكن المجاورة.';
         }
     }
 
