@@ -916,7 +916,7 @@ body { background: #f4efec; }
             shipLine.classList.toggle('is-free', shipCost === 0);
             grand.textContent = egp(order.total + shipCost) + ' جم';
             if (shipCost === 0) {
-                hint.textContent = 'شحن الطلب ده مجاني.';
+                hint.textContent = 'وفّرت ' + egp(ship) + ' جم شحن.';
                 hint.hidden = false;
             } else {
                 hint.textContent = 'باقي ' + (FREE_SHIP_OVER - order.total) + ' جم وتاخد شحن مجاني.';
